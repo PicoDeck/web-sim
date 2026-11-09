@@ -1,5 +1,5 @@
 {
-  "builtin": ["snake", "nonogram", "calculator", "editor", "3dtest"],
+  "builtin": ["snake", "3dtest"],
   "store": [
     {
       "dir": "blockexe",
@@ -24,6 +24,21 @@
       "dir": "novarail",
       "url": "https://github.com/PicoDeck/novarail/releases/download/v0.1.0/picodeck-novarail-v0.1.0.zip",
       "sha256": "f1913f5e0c5c4f69aecf724e30419c0a2bd7f34fa628f8c35447d6948bc9fa8b"
+    },
+    {
+      "dir": "calculator",
+      "url": "https://github.com/PicoDeck/calculator/releases/download/v0.1.1/picodeck-calculator-v0.1.1.zip",
+      "sha256": "28e5d7e0e322311042f26351eb60e6e179a05c1319be430c6a3db2be417b2116"
+    },
+    {
+      "dir": "editor",
+      "url": "https://github.com/PicoDeck/editor/releases/download/v1.0.1/picodeck-editor-v1.0.1.zip",
+      "sha256": "e8da86edbff5410b2a35ffb0ea72991cf9df4586bf293332eb3569a7e31f6fee"
+    },
+    {
+      "dir": "nonogram",
+      "url": "https://github.com/PicoDeck/neurogram/releases/download/v1.2.0/picodeck-neurogram-v1.2.0.zip",
+      "sha256": "f56a3147497d9ac9d748bd06aec8ec172b29327a3223bf4bafbb6b7f90cce2a3"
     }
   ]
 }
