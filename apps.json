@@ -39,6 +39,15 @@
       "dir": "nonogram",
       "url": "https://github.com/PicoDeck/neurogram/releases/download/v1.2.0/picodeck-neurogram-v1.2.0.zip",
       "sha256": "f56a3147497d9ac9d748bd06aec8ec172b29327a3223bf4bafbb6b7f90cce2a3"
+    },
+    {
+      "dir": "meander",
+      "url": "https://github.com/PicoDeck/meander/releases/download/v1.0.0/picodeck-meander-v1.0.0.zip",
+      "sha256": "57223c6f710c298f121334d57ca6321c0428b5c11e913984fbc8da680b14ef84",
+      "wasm": {
+        "url": "https://github.com/PicoDeck/meander/releases/download/v1.0.0/main.wasm",
+        "sha256": "838cf13c0756c101e67572fca2d5a4d5e3ce7f108b8a82990533caf6e03a9897"
+      }
     }
   ]
 }
