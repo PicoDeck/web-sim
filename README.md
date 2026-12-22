@@ -37,7 +37,7 @@ a WebAssembly side module next to its `main.elf`, built from the same sources
 with
 
     emcc -O2 -I<PicoDeck>/sdk/native -sSIDE_MODULE=2 -sASYNCIFY \
-         -sEXPORTED_FUNCTIONS=_picodeck_main <sources> -o main.wasm
+         -sEXPORTED_FUNCTIONS=_picodeck_main -Wl,-Bsymbolic <sources> -o main.wasm
 
 `platform/web_native.c` loads a fresh copy at each launch and calls
 `picodeck_main` with PicoDeck's API table (PicoDeck's
@@ -59,6 +59,12 @@ What a native app has to do differently in a browser build:
   `picodeck_main`, or `longjmp` back to it, as DOOM's `web_exit.c` does.
 - **Don't mix drawing calls and raw `getBackBuffer()` writes in one frame.** As
   in the desktop simulator, the drawing calls win that present.
+- **Link with `-Wl,-Bsymbolic`.** Without it the app's non-static globals and
+  functions can resolve through the page's symbol table to the first launch's
+  copy, so a relaunch runs on stale variables.
+- **Don't cast a function to another signature and call it.** ARM lets a
+  mismatched return type or argument count pass; WebAssembly traps, which ends
+  the page.
 - **Memory isn't reclaimed.** Each launch's memory stays allocated, a few MB per
   launch.
 

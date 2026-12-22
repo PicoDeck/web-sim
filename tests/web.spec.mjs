@@ -556,3 +556,35 @@ test('DOOM plays, exits to the launcher and starts again @release', async ({ pag
   expect(consoleLines.some((l) => /Core 1 pause timeout/.test(l)), consoleLines.join('\n')).toBe(false);
   expect(errors).toEqual([]);
 });
+
+// Doom's own way out, not the exit request above: Quit Game runs its exit
+// functions and exit() (web_exit.c). It once trapped there ("function
+// signature mismatch"), and a relaunch once ran on the first launch's globals
+// and ignored typed keys, so the Y is answered on every round.
+test('DOOM quits from its own menu, every time @release', async ({ page }) => {
+  test.setTimeout(120_000);
+  const { errors, consoleLines } = await boot(page);
+  await waitForLauncher(page, consoleLines);
+  test.skip(!(await page.evaluate(fileExists, '/sd/apps/doom/main.wasm')), 'no DOOM in this build');
+  // Held for several of Doom's 35 Hz tics, with time for the menu to follow.
+  const press = async (key) => {
+    await page.keyboard.down(key);
+    await page.waitForTimeout(400);
+    await page.keyboard.up(key);
+    await page.waitForTimeout(700);
+  };
+  for (const round of [1, 2]) {
+    await launch(page, 'doom');
+    await waitForFile(page, RUNNING, { timeout: 30_000 });
+    await page.waitForFunction(doomDrawn, null, { timeout: 60_000 });
+    await page.waitForTimeout(3000);  // past the title's screen wipe
+    await page.locator('#canvas').focus();
+    await press('Escape');   // the menu, on New Game
+    await press('ArrowUp');  // wraps to Quit Game
+    await press('Enter');    // "(press y to quit)"
+    await press('y');
+    await waitForNoFile(page, RUNNING, { timeout: 15_000 });
+    expect(consoleLines.filter((l) => /\[WEB\] DOOM returned/.test(l)).length, `round ${round}`).toBe(round);
+  }
+  expect(errors).toEqual([]);
+});
