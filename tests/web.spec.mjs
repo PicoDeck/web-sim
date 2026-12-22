@@ -577,7 +577,9 @@ test('DOOM quits from its own menu, every time @release', async ({ page }) => {
     await launch(page, 'doom');
     await waitForFile(page, RUNNING, { timeout: 30_000 });
     await page.waitForFunction(doomDrawn, null, { timeout: 60_000 });
-    await page.waitForTimeout(3000);  // past the title's screen wipe
+    // The title gives way to the first demo after 170 tics (4.9 s) with a
+    // screen melt, and Doom reads no keys while it melts: start after it.
+    await page.waitForTimeout(8000);
     await page.locator('#canvas').focus();
     await press('Escape');   // the menu, on New Game
     await press('ArrowUp');  // wraps to Quit Game
